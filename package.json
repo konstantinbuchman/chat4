@@ -1,0 +1,26 @@
+{
+  "name": "free-chat",
+  "version": "1.0.0",
+  "description": "FREE CHAT - 匿名临时聊天室网站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "chat",
+    "anonymous",
+    "realtime",
+    "websocket"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "socket.io": "^4.8.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.91.0"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>FREE CHAT - 自由匿名聊天室</title>
+    <meta
+      name="description"
+      content="FREE CHAT 是一个无需注册、即时进入的匿名聊天室，你可以通过 6 位数字快速创建或加入房间，自由、安全地与朋友交流。"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="fc-header">
+        <div class="fc-logo">FREE CHAT</div>
+        <div class="fc-tagline">自由 · 匿名 · 即时</div>
+      </header>
+
+      <main>
+        <section id="landing-page" class="fc-landing">
+          <div class="fc-hero">
+            <h1>FREE CHAT 自由论坛</h1>
+            <p class="fc-hero-subtitle">
+              无需注册 · 无需登录 · 输入 6 位数字即可进入专属聊天室。
+            </p>
+            <ul class="fc-feature-list">
+              <li>纯前台匿名：不展示任何用户名，只用文字自由交流。</li>
+              <li>临时会话：所有人离开后，聊天记录自动从服务器中删除。</li>
+              <li>隐私优先：不持久化 IP，不记录账号，无痕退出。</li>
+              <li>容量控制：单个聊天室在服务器中的存储不超过 100MB。</li>
+            </ul>
+
+            <div class="fc-actions">
+              <button id="create-room-btn" class="fc-btn fc-btn-primary">
+                发起聊天
+              </button>
+              <div class="fc-join-box">
+                <label for="join-room-input">或输入 6 位房间号加入聊天室：</label>
+                <div class="fc-join-row">
+                  <input
+                    id="join-room-input"
+                    type="text"
+                    maxlength="6"
+                    placeholder="例如：123456"
+                    inputmode="numeric"
+                  />
+                  <button id="join-room-btn" class="fc-btn fc-btn-secondary">
+                    加入聊天室
+                  </button>
+                </div>
+                <p class="fc-tip">
+                  提示：点击“发起聊天”会为你随机生成一个 6 位数字，将该数字分享给朋友即可一起进入同一个聊天室。
+                </p>
+              </div>
+            </div>
+
+            <div id="landing-message" class="fc-inline-message" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="chat-page" class="fc-chat-page hidden" aria-hidden="true">
+          <div class="fc-chat-header">
+            <div>
+              <div class="fc-chat-title">FREE CHAT 匿名聊天室</div>
+              <div class="fc-chat-room-id">
+                房间号：<span id="chat-room-id"></span>
+              </div>
+            </div>
+            <button id="leave-room-btn" class="fc-btn fc-btn-ghost">
+              退出聊天室
+            </button>
+          </div>
+
+          <div class="fc-chat-container">
+            <div id="messages" class="fc-messages"></div>
+            <div class="fc-input-bar">
+              <input
+                id="image-input"
+                type="file"
+                accept="image/*"
+                style="display: none"
+              />
+              <button id="upload-image-btn" class="fc-btn fc-btn-secondary">
+                上传图片
+              </button>
+              <textarea
+                id="message-input"
+                rows="1"
+                placeholder="在这里输入你想说的话，按 Enter 发送，Shift+Enter 换行"
+              ></textarea>
+              <button id="send-btn" class="fc-btn fc-btn-primary">发送</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="fc-footer">
+        <p>
+          FREE CHAT 尊重你的隐私：不要求登录，不展示用户名，不持久化 IP，所有人离开后房间内容即被清除。
+        </p>
+      </footer>
+    </div>
+
+    <script src="./client.js" defer></script>
+  </body>
+</html>
+

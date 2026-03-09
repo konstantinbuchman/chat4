@@ -1,0 +1,21 @@
+name = "free-chat-pages"
+compatibility_date = "2024-10-01"
+main = "worker.js"
+
+# Workers 静态资源目录（勿添加 pages_build_output_dir，否则会被识别为 Pages 项目导致 deploy 报错）
+[assets]
+directory = "./public/"
+binding = "STATIC"
+run_worker_first = true
+# 避免 / 与 /index.html 互相重定向导致无限循环；根路径 / 直接返回 200 和 index 内容
+html_handling = "drop-trailing-slash"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+# 免费计划必须使用 new_sqlite_classes（SQLite 后端）；new_classes 仅付费计划可用
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
